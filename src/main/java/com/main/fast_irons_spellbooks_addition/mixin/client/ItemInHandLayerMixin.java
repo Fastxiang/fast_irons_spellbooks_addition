@@ -72,12 +72,15 @@ public class ItemInHandLayerMixin {
             return original;
         }
         // 第一人称：分两种情况，否则会"一把都没有"或者"叠成两把"
-        //   施法中  —— 第一人称由 PlayerAnimator 的模型手接管（THIRD_PERSON_MODEL），
-        //              原版 ItemInHandRenderer 这时不再画手，所以必须由本层出图；
-        //   非施法  —— 模型手不存在，唯一可见的是原版那只手，本层要让路，
-        //              交给 ItemInHandRendererMixin。
+        //   有施法动画  —— 第一人称由 PlayerAnimator 的模型手接管（THIRD_PERSON_MODEL），
+        //                  原版 ItemInHandRenderer 这时不再画手，所以必须由本层出图；
+        //   没有施法动画 —— 模型手不存在，唯一可见的是原版那只手，本层要让路，
+        //                  交给 ItemInHandRendererMixin。
+        // 大剑横扫自己不带施法动画（AnimationHolder.none()），即使处于施法状态也按"没有"处理。
+        boolean castingWithAnimation = ClientMagicData.isCasting()
+                && !GreatswordArmamentClient.isCastingGreatswordSlash();
         if (Minecraft.getInstance().options.getCameraType().isFirstPerson()
-                && !ClientMagicData.isCasting()) {
+                && !castingWithAnimation) {
             return ItemStack.EMPTY;
         }
         return GreatswordArmamentClient.displayStack();

@@ -26,6 +26,16 @@ public class FastNetwork {
                 .decoder(SyncHeroElementPacket::new)
                 .consumerMainThread(SyncHeroElementPacket::handle)
                 .add();
+        CHANNEL.messageBuilder(GreatswordGuardPacket.class, packetId++, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(GreatswordGuardPacket::toBytes)
+                .decoder(GreatswordGuardPacket::new)
+                .consumerMainThread(GreatswordGuardPacket::handle)
+                .add();
+        CHANNEL.messageBuilder(SyncGreatswordGuardPacket.class, packetId++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(SyncGreatswordGuardPacket::toBytes)
+                .decoder(SyncGreatswordGuardPacket::new)
+                .consumerMainThread(SyncGreatswordGuardPacket::handle)
+                .add();
     }
 
     public static void sendToPlayer(ServerPlayer player, SyncHeroElementPacket message) {
@@ -37,5 +47,20 @@ public class FastNetwork {
         if (entity instanceof ServerPlayer serverPlayer) {
             CHANNEL.send(PacketDistributor.PLAYER.with(() -> serverPlayer), message);
         }
+    }
+
+    public static void sendToServer(GreatswordGuardPacket message) {
+        CHANNEL.sendToServer(message);
+    }
+
+    public static void sendToPlayersTrackingEntityAndSelf(Entity entity, SyncGreatswordGuardPacket message) {
+        CHANNEL.send(PacketDistributor.TRACKING_ENTITY.with(() -> entity), message);
+        if (entity instanceof ServerPlayer serverPlayer) {
+            CHANNEL.send(PacketDistributor.PLAYER.with(() -> serverPlayer), message);
+        }
+    }
+
+    public static void sendToPlayer(ServerPlayer player, SyncGreatswordGuardPacket message) {
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), message);
     }
 }

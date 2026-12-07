@@ -15,7 +15,8 @@ import net.minecraftforge.registries.RegistryObject;
  * {@code ItemInHandLayer} / {@code ItemInHandRenderer} 会把玩家手里的物品换成这个 ItemStack，
  * 于是不管原本拿的是剑、法杖还是面包，看上去都是同一把大剑。</p>
  *
- * <p>模型在 {@code models/item/greatsword.json}，贴图在 {@code textures/item/greatsword.png}。</p>
+ * <p>模型在 {@code models/item/greatsword.json}（loader 读 {@code models/source/greatsword_collection.bbmodel}），
+ * 贴图在 {@code textures/item/greatsword_collection.png}；格挡态用 {@code greatsword_guard.json}。</p>
  */
 public final class FastItemRegistry {
 

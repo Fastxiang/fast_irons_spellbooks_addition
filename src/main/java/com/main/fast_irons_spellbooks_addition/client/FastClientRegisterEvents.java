@@ -43,6 +43,8 @@ public class FastClientRegisterEvents {
         event.registerEntityRenderer(FastEntityRegistry.EXPLOSION_PROJECTILE.get(), (context) -> new ExplosionRenderer(context, 1.25f));
         // 爆裂魔法的命中特效
         event.registerEntityRenderer(FastEntityRegistry.EXPLOSION_BURST.get(), ExplosionBurstRenderer::new);
+        // 爆裂魔法的吟唱法阵（bbmodel 动画）
+        event.registerEntityRenderer(FastEntityRegistry.EXPLOSION_RITUAL.get(), ExplosionRitualRenderer::new);
         event.registerEntityRenderer(
                 FastEntityRegistry.MIRROR_SHOOTER.get(),
                 MirrorShooterRenderer::new

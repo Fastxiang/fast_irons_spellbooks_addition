@@ -1,0 +1,131 @@
+{
+  "loader": "fast_irons_spellbooks_addition:greatsword",
+  "style": "Iron",
+  "gui_light": "front",
+  "ambientocclusion": false,
+  "textures": {
+    "blade": "fast_irons_spellbooks_addition:item/greatsword_collection",
+    "particle": "#blade"
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        13,
+        -24,
+        -34
+      ],
+      "translation": [
+        -2.7,
+        -4.2,
+        0
+      ],
+      "scale": [
+        0.29,
+        0.29,
+        0.29
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0.9,
+        0
+      ],
+      "scale": [
+        0.31,
+        0.31,
+        0.31
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        -32
+      ],
+      "translation": [
+        -2.6,
+        -4.1,
+        0
+      ],
+      "scale": [
+        0.29,
+        0.29,
+        0.29
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        -18,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.61,
+        0.61,
+        0.61
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        -18,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.61,
+        0.61,
+        0.61
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        36,
+        0,
+        72
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.84,
+        0.84,
+        0.84
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        36,
+        0,
+        72
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.84,
+        0.84,
+        0.84
+      ]
+    }
+  }
+}

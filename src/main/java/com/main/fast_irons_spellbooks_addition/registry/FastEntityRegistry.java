@@ -13,6 +13,7 @@ import com.main.fast_irons_spellbooks_addition.entity.spells.magic.BloodRainEnti
 import com.main.fast_irons_spellbooks_addition.entity.spells.magic.MagicArrowDragonBreathProjectile;
 import com.main.fast_irons_spellbooks_addition.entity.spells.magic.ExplosionBurst;
 import com.main.fast_irons_spellbooks_addition.entity.spells.magic.ExplosionProjectile;
+import com.main.fast_irons_spellbooks_addition.entity.spells.magic.ExplosionRitual;
 import com.main.fast_irons_spellbooks_addition.entity.spells.magic.SmallExplosionProjectile;
 import com.main.fast_irons_spellbooks_addition.entity.spells.magic.SwordEnergyProjectile;
 import com.main.fast_irons_spellbooks_addition.entity.spells.magic.TripleMagicMissileProjectile;
@@ -194,6 +195,16 @@ public class FastEntityRegistry {
                             .clientTrackingRange(16)
                             .updateInterval(2)
                             .build("explosion_burst")
+            );
+
+    /** 爆裂魔法的吟唱法阵：bbmodel 动画 10 秒蓄力（与吟唱同步）+ 2 秒落束爆炸，伤害在落束时结算 */
+    public static final RegistryObject<EntityType<ExplosionRitual>> EXPLOSION_RITUAL =
+            ENTITY_TYPES.register("explosion_ritual",
+                    () -> EntityType.Builder.<ExplosionRitual>of(ExplosionRitual::new, MobCategory.MISC)
+                            .sized(1f, 1f)
+                            .clientTrackingRange(32)
+                            .updateInterval(2)
+                            .build("explosion_ritual")
             );
 
     public static void register(IEventBus bus) {
